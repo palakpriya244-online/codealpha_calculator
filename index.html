@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0">
+
+    <title>Aurora Calculator Pro</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Aurora Background -->
+
+    <div class="aurora-container">
+
+        <div class="aurora aurora1"></div>
+
+        <div class="aurora aurora2"></div>
+
+        <div class="aurora aurora3"></div>
+
+        <div class="aurora aurora4"></div>
+
+    </div>
+
+    <!-- Floating Particles -->
+
+    <div class="particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- Main Wrapper -->
+
+    <main class="main-wrapper">
+
+        <!-- Calculator -->
+
+        <section class="calculator-card">
+
+            <!-- Header -->
+
+            <div class="calculator-header">
+
+                <div class="logo-section">
+
+                    <div class="logo-circle">
+                        ∑
+                    </div>
+
+                    <div>
+
+                        <h1>
+                            Aurora Calculator
+                        </h1>
+
+                        <p>
+                            Professional Edition
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button id="themeToggle"
+                        class="theme-btn">
+
+                    ☀
+
+                </button>
+
+            </div>
+
+            <!-- Display -->
+
+            <div class="display-wrapper">
+
+                <div id="expression"
+                     class="expression-display">
+
+                    0
+
+                </div>
+
+                <div id="result"
+                     class="result-display">
+
+                    0
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-grid">
+
+                <!-- Row 1 -->
+
+                <button class="btn btn-clear"
+                        data-action="clear">
+
+                    AC
+
+                </button>
+
+                <button class="btn btn-delete"
+                        data-action="delete">
+
+                    ⌫
+
+                </button>
+
+                <button class="btn btn-percent"
+                        data-value="%">
+
+                    %
+
+                </button>
+
+                <button class="btn btn-operator"
+                        data-value="/">
+
+                    ÷
+
+                </button>
+
+                <!-- Row 2 -->
+
+                <button class="btn btn-number"
+                        data-value="7">
+
+                    7
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="8">
+
+                    8
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="9">
+
+                    9
+
+                </button>
+
+                <button class="btn btn-operator"
+                        data-value="*">
+
+                    ×
+
+                </button>
+
+                <!-- Row 3 -->
+
+                <button class="btn btn-number"
+                        data-value="4">
+
+                    4
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="5">
+
+                    5
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="6">
+
+                    6
+
+                </button>
+
+                <button class="btn btn-operator"
+                        data-value="-">
+
+                    −
+
+                </button>
+
+                <!-- Row 4 -->
+
+                <button class="btn btn-number"
+                        data-value="1">
+
+                    1
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="2">
+
+                    2
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value="3">
+
+                    3
+
+                </button>
+
+                <button class="btn btn-operator"
+                        data-value="+">
+
+                    +
+
+                </button>
+
+                <!-- Row 5 -->
+
+                <button class="btn btn-zero"
+                        data-value="0">
+
+                    0
+
+                </button>
+
+                <button class="btn btn-number"
+                        data-value=".">
+
+                    .
+
+                </button>
+
+                <button class="btn btn-equals"
+                        data-action="equals">
+
+                    =
+
+                </button>
+
+            </div>
+
+            <!-- Keyboard Shortcuts -->
+
+            <div class="shortcut-section">
+
+                <h3>
+
+                    Keyboard Shortcuts
+
+                </h3>
+
+                <div class="shortcut-grid">
+
+                    <span>
+                        Enter = Calculate
+                    </span>
+
+                    <span>
+                        Backspace = Delete
+                    </span>
+
+                    <span>
+                        Esc = Clear
+                    </span>
+
+                    <span>
+                        0-9 = Numbers
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- History -->
+
+        <aside class="history-panel">
+
+            <div class="history-header">
+
+                <h2>
+
+                    Calculation History
+
+                </h2>
+
+                <button id="clearHistory">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+            <div id="historyList"
+                 class="history-list">
+
+                <div class="history-empty">
+
+                    No calculations yet
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Aurora Calculator Pro © 2026
+
+        </p>
+
+    </footer>
+
+    <!-- Scripts -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

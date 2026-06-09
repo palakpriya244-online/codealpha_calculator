@@ -1,0 +1,1259 @@
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:#ffffff;
+    position:relative;
+}
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root{
+
+    --bg-dark:#050816;
+    --bg-card:rgba(255,255,255,0.08);
+
+    --glass-border:
+    rgba(255,255,255,0.15);
+
+    --text-primary:#ffffff;
+
+    --text-secondary:
+    rgba(255,255,255,0.7);
+
+    --blue:#3b82f6;
+
+    --cyan:#06b6d4;
+
+    --purple:#8b5cf6;
+
+    --pink:#ec4899;
+
+    --green:#10b981;
+
+    --danger:#ef4444;
+
+    --shadow:
+    0 20px 40px rgba(0,0,0,0.4);
+
+    --blur:20px;
+}
+
+/* =========================
+   AURORA BACKGROUND
+========================= */
+
+.aurora-container{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.aurora{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.55;
+}
+
+.aurora1{
+    width:500px;
+    height:500px;
+    background:#00e5ff;
+    top:-150px;
+    left:-150px;
+    animation:
+    moveAurora1 18s infinite alternate;
+}
+
+.aurora2{
+    width:600px;
+    height:600px;
+    background:#7c3aed;
+    right:-200px;
+    top:150px;
+    animation:
+    moveAurora2 22s infinite alternate;
+}
+
+.aurora3{
+    width:550px;
+    height:550px;
+    background:#06b6d4;
+    bottom:-200px;
+    left:20%;
+    animation:
+    moveAurora3 20s infinite alternate;
+}
+
+.aurora4{
+    width:400px;
+    height:400px;
+    background:#ec4899;
+    bottom:-120px;
+    right:10%;
+    animation:
+    moveAurora4 15s infinite alternate;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes moveAurora1{
+
+    0%{
+        transform:
+        translate(0,0)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translate(250px,180px)
+        scale(1.3);
+    }
+}
+
+@keyframes moveAurora2{
+
+    0%{
+        transform:
+        translate(0,0)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translate(-300px,120px)
+        scale(1.2);
+    }
+}
+
+@keyframes moveAurora3{
+
+    0%{
+        transform:
+        translate(0,0)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translate(150px,-150px)
+        scale(1.25);
+    }
+}
+
+@keyframes moveAurora4{
+
+    0%{
+        transform:
+        translate(0,0)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translate(-120px,-250px)
+        scale(1.35);
+    }
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:white;
+    opacity:.4;
+    animation:
+    floatParticle
+    12s linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.particles span:nth-child(2){
+    left:20%;
+    animation-delay:2s;
+}
+
+.particles span:nth-child(3){
+    left:30%;
+    animation-delay:4s;
+}
+
+.particles span:nth-child(4){
+    left:40%;
+    animation-delay:6s;
+}
+
+.particles span:nth-child(5){
+    left:50%;
+    animation-delay:8s;
+}
+
+.particles span:nth-child(6){
+    left:60%;
+    animation-delay:1s;
+}
+
+.particles span:nth-child(7){
+    left:70%;
+    animation-delay:3s;
+}
+
+.particles span:nth-child(8){
+    left:80%;
+    animation-delay:5s;
+}
+
+.particles span:nth-child(9){
+    left:90%;
+    animation-delay:7s;
+}
+
+.particles span:nth-child(10){
+    left:95%;
+    animation-delay:9s;
+}
+
+@keyframes floatParticle{
+
+    0%{
+        transform:
+        translateY(100vh)
+        scale(0);
+    }
+
+    50%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:
+        translateY(-100px)
+        scale(1.5);
+    }
+}
+
+/* =========================
+   MAIN WRAPPER
+========================= */
+
+.main-wrapper{
+
+    width:100%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:40px;
+
+    padding:40px;
+}
+
+/* =========================
+   CALCULATOR CARD
+========================= */
+
+.calculator-card{
+
+    width:500px;
+
+    backdrop-filter:
+    blur(var(--blur));
+
+    background:
+    var(--bg-card);
+
+    border:
+    1px solid
+    var(--glass-border);
+
+    border-radius:32px;
+
+    padding:30px;
+
+    box-shadow:
+    var(--shadow);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.calculator-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,255,255,.05),
+    transparent
+    );
+
+    pointer-events:none;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.calculator-header{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+}
+
+.logo-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+/* =====================================================
+   AURORA CALCULATOR PRO
+   STYLE.CSS
+   PART 3 (LINES 301–600)
+===================================================== */
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-circle{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--cyan),
+    var(--purple)
+    );
+
+    box-shadow:
+    0 0 25px rgba(6,182,212,.5);
+}
+
+.logo-section h1{
+
+    font-size:1.4rem;
+
+    font-weight:700;
+}
+
+.logo-section p{
+
+    font-size:.85rem;
+
+    color:var(--text-secondary);
+}
+
+.theme-btn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:1.2rem;
+
+    color:white;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    transition:.3s;
+}
+
+.theme-btn:hover{
+
+    transform:rotate(180deg);
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.2);
+}
+
+/* =========================
+   DISPLAY
+========================= */
+
+.display-wrapper{
+
+    min-height:150px;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    margin-bottom:25px;
+
+    background:
+    rgba(0,0,0,.25);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-end;
+
+    overflow:hidden;
+}
+
+.expression-display{
+
+    text-align:right;
+
+    font-size:1.2rem;
+
+    color:
+    rgba(255,255,255,.7);
+
+    word-break:break-all;
+
+    min-height:35px;
+}
+
+.result-display{
+
+    text-align:right;
+
+    font-size:3rem;
+
+    font-weight:700;
+
+    margin-top:10px;
+
+    word-break:break-all;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ffffff,
+    #7dd3fc
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:
+    transparent;
+}
+
+/* =========================
+   BUTTON GRID
+========================= */
+
+.button-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:15px;
+}
+
+.btn{
+
+    border:none;
+
+    height:75px;
+
+    border-radius:22px;
+
+    cursor:pointer;
+
+    font-size:1.25rem;
+
+    font-weight:600;
+
+    color:white;
+
+    transition:.25s;
+
+    backdrop-filter:
+    blur(10px);
+
+    background:
+    rgba(255,255,255,.06);
+
+    border:
+    1px solid
+    rgba(255,255,255,.08);
+}
+
+.btn:hover{
+
+    transform:
+    translateY(-4px);
+
+    box-shadow:
+    0 10px 25px
+    rgba(0,0,0,.35);
+}
+
+.btn:active{
+
+    transform:
+    scale(.96);
+}
+
+/* =========================
+   NUMBER BUTTONS
+========================= */
+
+.btn-number{
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+.btn-number:hover{
+
+    background:
+    rgba(255,255,255,.14);
+}
+
+/* =========================
+   OPERATORS
+========================= */
+
+.btn-operator{
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    box-shadow:
+    0 0 18px
+    rgba(139,92,246,.35);
+}
+
+.btn-operator:hover{
+
+    box-shadow:
+    0 0 28px
+    rgba(139,92,246,.55);
+}
+
+/* =========================
+   EQUALS BUTTON
+========================= */
+
+.btn-equals{
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--green),
+    #22c55e
+    );
+
+    box-shadow:
+    0 0 25px
+    rgba(16,185,129,.35);
+}
+
+.btn-equals:hover{
+
+    box-shadow:
+    0 0 35px
+    rgba(16,185,129,.6);
+}
+
+/* =========================
+   CLEAR BUTTON
+========================= */
+
+.btn-clear{
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #f97316
+    );
+}
+
+.btn-clear:hover{
+
+    box-shadow:
+    0 0 35px
+    rgba(239,68,68,.55);
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.btn-delete{
+
+    background:
+    linear-gradient(
+    135deg,
+    #e11d48,
+    #f43f5e
+    );
+}
+
+/* =========================
+   PERCENT BUTTON
+========================= */
+
+.btn-percent{
+
+    background:
+    linear-gradient(
+    135deg,
+    #06b6d4,
+    #3b82f6
+    );
+}
+
+/* =========================
+   ZERO BUTTON
+========================= */
+
+.btn-zero{
+
+    grid-column:
+    span 2;
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+/* =========================
+   SHORTCUT SECTION
+========================= */
+
+.shortcut-section{
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.04);
+}
+
+.shortcut-section h3{
+
+    margin-bottom:12px;
+
+    font-size:1rem;
+}
+
+.shortcut-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:10px;
+}
+
+.shortcut-grid span{
+
+    padding:10px;
+
+    border-radius:10px;
+
+    font-size:.85rem;
+
+    background:
+    rgba(255,255,255,.05);
+
+    color:
+    var(--text-secondary);
+}
+
+/* =========================
+   HISTORY PANEL
+========================= */
+
+.history-panel{
+
+    width:380px;
+
+    height:760px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    backdrop-filter:
+    blur(var(--blur));
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:30px;
+
+    border:
+    1px solid rgba(255,255,255,.12);
+
+    padding:25px;
+}
+
+.history-header{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.history-header h2{
+
+    font-size:1.2rem;
+}
+
+.history-header button{
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    padding:10px 15px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--danger),
+    #f97316
+    );
+}
+
+.history-list{
+
+    flex:1;
+
+    overflow-y:auto;
+}
+/* =====================================================
+   AURORA CALCULATOR PRO
+   STYLE.CSS
+   PART 4 (LINES 601–900)
+===================================================== */
+
+/* =========================
+   HISTORY ITEMS
+========================= */
+
+.history-item{
+
+    padding:18px;
+
+    margin-bottom:15px;
+
+    border-radius:18px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    transition:.3s;
+}
+
+.history-item:hover{
+
+    transform:
+    translateY(-3px);
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+.history-expression{
+
+    font-size:.95rem;
+
+    color:
+    rgba(255,255,255,.75);
+
+    margin-bottom:8px;
+
+    word-break:break-all;
+}
+
+.history-result{
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+    color:#7dd3fc;
+}
+
+.history-empty{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100%;
+
+    color:
+    rgba(255,255,255,.6);
+
+    text-align:center;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.history-list::-webkit-scrollbar{
+
+    width:8px;
+}
+
+.history-list::-webkit-scrollbar-track{
+
+    background:
+    rgba(255,255,255,.05);
+
+    border-radius:10px;
+}
+
+.history-list::-webkit-scrollbar-thumb{
+
+    background:
+    linear-gradient(
+    180deg,
+    var(--cyan),
+    var(--purple)
+    );
+
+    border-radius:10px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover{
+
+    background:
+    linear-gradient(
+    180deg,
+    var(--purple),
+    var(--pink)
+    );
+}
+
+/* =========================
+   BUTTON GLOW EFFECTS
+========================= */
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    opacity:0;
+
+    transition:.3s;
+
+    pointer-events:none;
+}
+
+.btn:hover::before{
+
+    opacity:1;
+}
+
+.btn-number::before{
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(255,255,255,.12),
+    transparent
+    );
+}
+
+.btn-operator::before{
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(139,92,246,.25),
+    transparent
+    );
+}
+
+.btn-equals::before{
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(16,185,129,.25),
+    transparent
+    );
+}
+
+/* =========================
+   GLASS REFLECTION
+========================= */
+
+.calculator-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:150%;
+
+    height:120px;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.06),
+    transparent
+    );
+
+    top:-50px;
+
+    left:-50%;
+
+    transform:
+    rotate(-20deg);
+
+    animation:
+    glassSweep 10s linear infinite;
+}
+
+@keyframes glassSweep{
+
+    0%{
+        left:-150%;
+    }
+
+    100%{
+        left:150%;
+    }
+}
+
+/* =========================
+   CARD FLOATING
+========================= */
+
+.calculator-card{
+
+    animation:
+    floatingCard
+    6s ease-in-out infinite;
+}
+
+@keyframes floatingCard{
+
+    0%{
+        transform:
+        translateY(0);
+    }
+
+    50%{
+        transform:
+        translateY(-10px);
+    }
+
+    100%{
+        transform:
+        translateY(0);
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    position:fixed;
+
+    bottom:10px;
+
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    z-index:2;
+}
+
+footer p{
+
+    color:
+    rgba(255,255,255,.65);
+
+    font-size:.9rem;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+body.light-theme{
+
+    background:
+    #f4f8ff;
+
+    color:#111827;
+}
+
+body.light-theme
+.calculator-card,
+
+body.light-theme
+.history-panel{
+
+    background:
+    rgba(255,255,255,.75);
+
+    border:
+    1px solid rgba(0,0,0,.08);
+
+    color:#111827;
+}
+
+body.light-theme
+.display-wrapper{
+
+    background:
+    rgba(255,255,255,.7);
+}
+
+body.light-theme
+.expression-display{
+
+    color:#6b7280;
+}
+
+body.light-theme
+.result-display{
+
+    background:
+    linear-gradient(
+    90deg,
+    #111827,
+    #2563eb
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:
+    transparent;
+}
+
+body.light-theme
+.shortcut-grid span{
+
+    background:
+    rgba(0,0,0,.04);
+
+    color:#374151;
+}
+
+body.light-theme
+.history-item{
+
+    background:
+    rgba(0,0,0,.04);
+}
+
+body.light-theme
+footer p{
+
+    color:#374151;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1200px){
+
+    .main-wrapper{
+
+        flex-direction:column;
+    }
+
+    .history-panel{
+
+        width:100%;
+
+        max-width:500px;
+
+        height:500px;
+    }
+}
+
+@media(max-width:768px){
+
+    .main-wrapper{
+
+        padding:20px;
+    }
+
+    .calculator-card{
+
+        width:100%;
+    }
+
+    .button-grid{
+
+        gap:10px;
+    }
+
+    .btn{
+
+        height:65px;
+
+        font-size:1.1rem;
+    }
+
+    .result-display{
+
+        font-size:2.4rem;
+    }
+
+    .shortcut-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:500px){
+
+    .calculator-card{
+
+        padding:20px;
+    }
+
+    .display-wrapper{
+
+        min-height:120px;
+    }
+
+    .result-display{
+
+        font-size:2rem;
+    }
+
+    .logo-circle{
+
+        width:50px;
+
+        height:50px;
+    }
+
+    .logo-section h1{
+
+        font-size:1.1rem;
+    }
+}
